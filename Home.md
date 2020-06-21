@@ -1,3 +1,5 @@
+[Как работать с Git](https://github.com/hallovarvara/rslang/wiki#%D0%A1%D1%82%D1%8D%D0%BA-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9)
+
 ## Правила совместной работы
 1. Если что-то не до конца понятно, спросите в чате. Лучше спросить, чем потратить время на то, что делать было не нужно.
 2. В GitHub пишем на английском.
@@ -24,8 +26,10 @@
 
 ## Как работать в Git
 1. Создаем ветку, называем по названию задачи в GitHub Projects:   
-`git checkout develop`   
-`git checkout -b branch_name`
+```
+git checkout develop
+git checkout -b branch_name
+```
 2. Ветку по фиче можно дробить (e. g. speakit — speakit-1, speakit-2), если:  
  - функционал большой и хочется разделить на подзадачи;  
  - над фичей работает несколько человек.
