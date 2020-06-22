@@ -1,4 +1,4 @@
-# RS Lang's first sight
+# RS Lang's first sight analysis
 [Task requirements](https://github.com/rolling-scopes-school/tasks/blob/master/tasks/rslang/rslang.md)
 
 ## Первостепенные задачи
