@@ -14,7 +14,7 @@
 
 5. В конце каждой игры нужно будет вызвать метод, в котором результаты игры (статистика и слова) будут получены, и сохранить его, в зависимости от наличия токена.
 
-    -   Если токен есть, то получаем всю сессионную информацию методом `prepareSessionInfoToServer(thingName)`, который возвращает `{ stats, newWords, userWords}.` newWords записываем через `API` (`POST`), `userWords` обновляем (`PUT`). Т.к. статистика перезаписывается на сервере, то получаем сначала новую с сервера, делаем «слияние» объектов, и записываем на сервер. Слияние можно сделать готовым методом `updateStatsObject(statsOption, optionData, currentStats)`, где `statsOption` – название игры (из объекта), `optionData` – объект stats  из сессионной информации, `currentStats` – полученный из `API` объект.
+    -   Если токен есть, то получаем статистику с сервера в объект `statsObject`, а потом собираем всю сессионную информацию методом `prepareSessionInfoToServer(thingName, statsObject)`, и объединяем с полученной статистикой, который возвращает `{ stats, newWords, userWords}.` newWords записываем через `API` (`POST`), `userWords` обновляем (`PUT`).
 
     -   Если токена нет слова сохраняем в локальный стор методом ~~`saveSessionWordsToLocal(thingName)`,(внутри статистика сохраняется методом `saveGameResults(thingName)`, после этого локальный стор очищается методом `clearGameSessionResults(thingName)`)~~ - теперь все это делает метод `saveSessionInfoToLocal(thingName)`.
 
