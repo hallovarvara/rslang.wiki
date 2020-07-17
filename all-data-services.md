@@ -1,6 +1,7 @@
-### Сервисы
+## Сервисы
 ---
 
+### Flow
  1. Пользователь открыл приложение проверка на токен `getToken()` и:
     -  **Статистика с токеном.** Получаем статистику `getUserStatistics`, проверяем, если её там нет, запускаем с заготовкой шаблона `createUserStatistics(statsTemplate)` – отправка объекта шаблона статистики на бэк.
 
@@ -29,3 +30,11 @@
    - **Новые** **слова** **на** **бэк**. Для  каждого ` newWords` делаем ` createUserWord({ userId, wordId, word: newWords[i] })`
 
    - **Пользовательские слова на бэк.** Для  каждого `userWords` делаем `updateUserWordById({ userId, wordId, word: userWords[i] })`
+
+***
+### Methods
+Все методы надо брать из src/helpers/userService/index.js
+1. **Для первого шага** метод `firstEnterOfUser()`. в _ComponentDidMount_ Пока без параметра. В будущем возможно получится передавать туда ErrorHandler
+2. **Для второго шага** метод `prepareWordsForGame(thingName, userGroup, dayLimit, isAllowedToGetUserWords = true)`, где `thingName` - название вашей игры, `userGroup` -  группа из которой нужно брать слова (предполагается что будем менять в настройках игр), `dayLimit` - лимит на день, `isAllowedToGetUserWords`  брать ли слова пользовательские (тоже по идее должно выбираться в настройках игр).
+3. **Для третьего шага**  - методы смотри выше, все, как там.
+4. **Для четвертого шага** (окончание игры) - метод `handleEndOfGame(thingName)`, где `thingName` - название вашей игры.
